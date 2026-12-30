@@ -1,0 +1,59 @@
+/* Orbit in a circle, then project onto the tilted ellipse. Counter-rotate the
+   glint so its soft disc stays round even at the narrow ends of the orbit. */
+#orbitLogo{width:58rem;height:40rem;flex:none;overflow:visible;filter:drop-shadow(0 0 7rem color-mix(in srgb,var(--pink) 32%,transparent))}
+.orbit-turn,.orbit-level{transform-origin:0 0;animation:orbit 4.8s linear infinite}
+.orbit-level{animation-direction:reverse}
+.orbit-core{transform-origin:42px 29px;animation:starlight 4.8s ease-in-out infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes starlight{
+  0%,50%,100%{transform:rotate(-4deg) scale(.92);opacity:.86}
+  25%,75%{transform:rotate(5deg) scale(1.07);opacity:1}
+}
+[data-motion=soft] #orbitLogo g{animation-duration:7.2s}
+[data-motion=off] #orbitLogo g{animation:none}
+
+/* The moving beam and the diffuse halo share the button's actual border box.
+   No layout reads or JS timer is needed on pointer movement. */
+#play{overflow:visible;isolation:isolate}
+#play:before{border-radius:inherit}
+#play .launch-light{
+  position:absolute;inset:-2rem;pointer-events:none;border-radius:18rem;
+  opacity:0;visibility:hidden;transition:opacity .24s ease,visibility 0s linear .24s;
+  box-shadow:inset 0 0 0 1.5rem var(--pink),0 0 8rem 1rem var(--pink),
+    0 0 22rem 4rem color-mix(in srgb,var(--light) 53%,transparent);
+}
+.launch-light>span{
+  position:absolute;inset:0;padding:2.5rem;border-radius:inherit;
+  mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
+  mask-composite:exclude;
+}
+@keyframes perimeter{to{offset-distance:100%}}
+@media(hover:hover) and (pointer:fine){
+  #play:enabled:hover .launch-light{
+    visibility:visible;opacity:1;transition:opacity .16s ease,visibility 0s;
+  }
+  .launch-light:after,.launch-light>span:after{
+    content:"";position:absolute;top:0;left:0;
+    offset-path:inset(1.25rem round 17rem);offset-distance:0%;offset-rotate:auto;
+    animation:perimeter 2.4s linear infinite paused;
+  }
+  #play:enabled:is(:hover,:focus-visible) .launch-light:after,
+  #play:enabled:is(:hover,:focus-visible) .launch-light>span:after{animation-play-state:running}
+  .launch-light>span:after{
+    width:134rem;height:42rem;
+    background:radial-gradient(ellipse closest-side,white 10%,#fffb 46%,transparent);
+  }
+  .launch-light:after{
+    width:5rem;height:3rem;border-radius:100%;background:white;
+    box-shadow:0 0 5rem 2rem white,0 0 12rem 5rem var(--pink),0 0 24rem 9rem var(--light);
+  }
+  [data-motion=soft] .launch-light:after,[data-motion=soft] .launch-light>span:after{animation-duration:3.6s}
+}
+#play:focus-visible .launch-light{visibility:visible;opacity:.8;transition-delay:0s}
+[data-motion=off] .launch-light:after,[data-motion=off] .launch-light>span:after{content:none}
+@media(prefers-reduced-motion:reduce){
+  .launch-light:after,.launch-light>span:after{content:none}
+  #play:enabled:hover,#play:enabled:active{transform:none}
+  #play .launch-light{transition-delay:0s}
+}
+@media(hover:none),(pointer:coarse){#play:enabled:hover{transform:none}}

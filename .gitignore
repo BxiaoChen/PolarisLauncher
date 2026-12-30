@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.scratch/
+.local/
+*.log
+PolarisData/
+account.json
+providers.json
+library.json
+.env
+.env.*
+*.pem
+*.pfx

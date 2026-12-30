@@ -1,0 +1,86 @@
+main.downloadPanel{width:min(555rem,59vw)}
+.downloadPanel .heading{margin-bottom:15rem}
+.downloadPanel .stack{min-width:0;grid-template-columns:minmax(0,1fr);gap:11rem}
+.downloadPanel .compact{padding:3rem 6rem;font-size:13rem;gap:6rem}
+.downloadPanel .compact svg,.downloadPanel .subtle svg{width:16rem;height:16rem}
+#versionPicker .tabs{width:161rem;flex:none}
+#versionPicker .tabs button{padding:6rem 3rem}
+.search-field{position:relative}
+.search-field svg{position:absolute;left:12rem;top:50%;transform:translateY(-50%);width:17rem;height:17rem;color:var(--faint)}
+.search-field input{width:100%;padding-left:37rem}
+#mc{min-height:68rem;display:flex;flex-direction:column;gap:9rem}
+.catalog-group h3{font-size:13rem;font-weight:500;color:var(--faint);margin:2rem 0 7rem}
+.catalog-group+.catalog-group{margin-top:3rem}
+.catalog-group{display:grid;gap:3rem}
+.catalog-group h3+button{margin-top:-3rem}
+.game-option{justify-content:flex-start;padding:10rem 12rem;gap:9rem;border-radius:13rem;background:#ffffff08;border:1px solid #ffffff09}
+.game-option .loader-icon{width:26rem;height:26rem}
+.game-number{font-size:16rem;font-weight:600;min-width:72rem}
+.game-option .badge,.selected-game .badge{margin:0}
+.game-option svg{flex:none;width:16rem;height:16rem;margin-left:auto;color:var(--pink);transition:transform .2s var(--ease)}
+.game-use{font-size:13rem;color:var(--faint)}
+.catalog-message{font-size:14rem;color:var(--faint);padding:18rem 0}
+#mc .error{color:#ffbdbc}
+.preview-note{color:#ffdcac}
+.selected-game{gap:12rem;padding:10rem 13rem;border:1px solid #fff2;border-radius:16rem;background:#ffffff09}
+.selected-game strong{font-size:18rem;line-height:1.3}
+.selected-game .row{gap:7rem;flex-wrap:wrap}
+.selected-game small{display:block;font-size:12rem;margin-top:2rem}
+.selected-game .loader-icon{width:36rem;height:36rem}
+.loader-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7rem}
+.loader-grid button{flex-direction:column;gap:3rem;padding:9rem 2rem 7rem;line-height:1.3;font-size:14rem;
+  background:#ffffff07;border:1px solid #ffffff14;border-radius:14rem}
+.loader-grid [aria-pressed=true],.loader-grid [aria-pressed=true]:enabled:hover{
+  border-color:color-mix(in srgb,var(--pink) 65%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--pink) 20%,transparent),color-mix(in srgb,var(--deep) 21%,transparent));
+  box-shadow:inset 0 1rem 3rem #fffeff1c,0 2rem 12rem #10081a2b}
+.loader-grid [aria-pressed=true]::after{content:"";position:absolute;top:9rem;right:9rem;width:5rem;height:5rem;border-radius:99px;background:var(--pink);box-shadow:0 0 6rem var(--pink)}
+.loader-grid button small{font-size:11rem;color:var(--faint)}
+.loader-grid button[aria-pressed=true] small{color:var(--pink)}
+.loader-grid .loader-icon{width:30rem;height:30rem;margin-bottom:2rem;transition:transform .2s var(--ease)}
+.loader-grid button:disabled{opacity:.55}
+.loader-grid button:disabled .loader-icon{filter:grayscale(.72)}
+#buildPicker{grid-template-rows:auto auto auto minmax(84rem,auto) auto}
+#buildInfo.stack{gap:7rem;align-content:start}
+#buildSelect[hidden]+#info{align-self:center;display:grid;align-content:center;min-height:84rem}
+#buildSelect[hidden]+#info .surface{padding:10rem 12rem;line-height:1.5}
+#buildSelect[hidden]+#info .surface small{display:block;margin-top:3rem;font-size:12rem}
+#buildSelect[hidden]+#info.error{display:flex;align-items:center;justify-content:space-between}
+#buildInfo select{flex:1;text-overflow:ellipsis}
+#loader,#name,#installForm #javaList{height:37rem}
+#buildSelect{gap:10rem;font-size:13rem;color:var(--faint)}
+#latestBuild{flex:none;margin:0;padding:4rem 8rem;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#info{font-size:13rem;line-height:1.5}
+#info .surface{color:var(--faint)}
+#installForm.stack{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:7rem 14rem;align-items:start}
+/* Keep the same card positions even on the reserved client, without any
+   editable or focusable install controls behind its placeholder. */
+#installForm[inert]{grid-row:5;grid-column:1;visibility:hidden}
+#buildInfo:has(+#installForm[inert]){grid-area:4 / 1 / 6 / 2;align-content:center}
+.client-preview{display:grid;justify-items:center;gap:8rem}
+.client-preview .loader-icon{width:72rem;height:54rem;filter:drop-shadow(0 0 14rem var(--deep))}
+.client-preview h2{color:white}
+#installForm label.col,#installForm #javaBox{gap:4rem}
+#installForm label.col{line-height:24rem}
+#installForm #javaBox{min-height:85rem}
+#installForm #javaBox>.row{height:24rem}
+#installForm #javaBox label{font-size:13rem;color:var(--faint)}
+#installForm #javaList{text-overflow:ellipsis}
+#installForm .install-footer{grid-column:1/-1;padding-top:1rem}
+#installSummary{font-size:13rem}
+#install{flex-shrink:0}
+#installForm #javaInfo{line-height:1.35}
+@media(hover:hover) and (pointer:fine){
+  .game-option:enabled:hover{background:color-mix(in srgb,var(--pink) 10%,transparent)}
+  .game-option:enabled:hover svg{transform:translateX(2rem)}
+  .loader-grid button:enabled:hover .loader-icon{transform:translateY(-2rem)}
+}
+@media(max-height:610px),(max-width:1020px){
+  main.downloadPanel{padding:18rem 20rem;max-height:calc(100vh - 130rem)}
+  .downloadPanel .stack{gap:8rem}
+  .downloadPanel .heading{margin-bottom:11rem}
+  .loader-grid button{padding:7rem 2rem 6rem;gap:2rem}
+  .selected-game{padding:8rem 11rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .game-option:enabled:hover svg,.loader-grid button:enabled:hover .loader-icon{transform:none}
+}

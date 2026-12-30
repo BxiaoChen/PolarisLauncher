@@ -1,0 +1,57 @@
+#findMods{margin-left:auto;margin-right:13rem;color:var(--pink)}
+#findMods svg,.modActions svg{height:17rem;width:17rem}
+.badge.latest{background:#92baff21;color:#b5dbff}
+main.modPanel{width:min(772rem,calc(100vw - 174rem))}
+.modPanel .heading{margin-bottom:14rem}
+.modPanel #content{gap:13rem}
+.modPanel .tabs{width:347rem;flex-shrink:0}
+.modPanel .tabs button{padding:9rem 12rem}
+.modPanel select{font-size:14rem}
+#modTarget{width:46%;text-overflow:ellipsis}
+.modTools{width:100%;min-width:0}
+#modBody,#modBody .stack{grid-template-columns:minmax(0,1fr);min-width:0}
+#modBody small,#modPage{font-size:12.5rem;color:var(--faint)}
+#modBody p{overflow-wrap:anywhere;white-space:normal}
+#modBody .error{line-height:1.65}
+#modBody .modWarning{color:#ffd49e;line-height:1.5}
+.modActions{flex-wrap:wrap}
+.modActions [data-go=mods],#saveCurse{margin-left:auto}
+.modLocal{padding:11rem 15rem;gap:15rem}
+.modLocal .text{color:var(--pink);font-size:13rem}
+.modLocal input{flex:none}
+.modLocal strong,.planList strong{font-size:14rem;font-weight:500}
+.modEmpty{text-align:center;padding:36rem 16rem}
+.modEmpty h2{margin-bottom:5rem}
+.modSearch select{width:121rem}
+.modSearch .primary{height:40rem;padding:0 20rem}
+.pager{gap:4rem}
+.pager button,#modBack,#modSite{font-size:13rem;padding:3rem 6rem}
+.modResults{display:grid;gap:10rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.modMessage{grid-column:1/-1;align-items:center;justify-content:center;min-height:98rem;text-align:center;margin:4rem 0;gap:14rem;color:var(--faint)}
+.modCard{display:flex;align-items:flex-start;gap:12rem;text-align:left;white-space:normal;padding:14rem 12rem;min-width:0;max-width:100%;line-height:1.4}
+.modCard:hover{border-color:color-mix(in srgb,var(--pink) 43%,transparent)}
+.modCard:enabled:active{transform:scale(.98)}
+.modCard .col{gap:6rem}
+.modIcon{position:relative;flex:none;display:grid;place-items:center;width:52rem;height:52rem;border-radius:13rem;background:#18142590;color:var(--faint);overflow:hidden}
+.modIcon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#211d31}
+.modCard strong{font-size:16rem;font-weight:600}
+.modDesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#e0dae8;min-height:2.8em;font-size:13rem;overflow-wrap:anywhere}
+.modSummary{align-items:flex-start;gap:16rem}
+.modSummary .modIcon{width:68rem;height:68rem;border-radius:15rem}
+.modSummary h2{font-size:19rem}
+.modSummary p,.modDetails p{font-size:13rem;color:#e0dae8;line-height:1.5}
+#modVersion{width:100%;text-overflow:ellipsis}
+.planList .badge{margin:0;min-width:66rem;text-align:center}
+.planList{gap:8rem;padding:12rem 14rem}
+.modDetails{font-size:13rem;color:var(--faint);padding:6rem 2rem}
+.modDetails summary{cursor:pointer}
+.modDetails p{margin:10rem 0;white-space:pre-wrap!important;user-select:text}
+.gallery{display:grid;gap:10rem;margin-top:12rem}
+.gallery img{width:100%;height:auto;border-radius:10rem}
+#task strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#task small,#task button{flex-shrink:0}
+@media(max-width:900px){
+  .modPanel .tabs{width:330rem}
+  .modCard .modIcon{width:42rem;height:42rem}
+  .modSearch select{width:115rem}
+}
